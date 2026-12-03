@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:eventpass_poc/data/models/contributor.dart';
 import 'package:eventpass_poc/data/models/event.dart';
+import 'package:eventpass_poc/data/models/gallery.dart';
 import 'package:eventpass_poc/data/models/promoter.dart';
 import 'package:flutter/services.dart';
 
@@ -51,5 +53,19 @@ class MockCatalogSource {
   Future<List<Promoter>> promoters() async {
     final json = await _load();
     return (json['promoters'] as List<dynamic>).cast<Map<String, dynamic>>().map(Promoter.fromJson).toList();
+  }
+
+  Future<List<Gallery>> galleries() async {
+    final json = await _load();
+    return (json['galleries'] as List<dynamic>).cast<Map<String, dynamic>>().map(Gallery.fromJson).toList();
+  }
+
+  Future<List<Contributor>> contributors(ContributorPeriod period) async {
+    final json = await _load();
+    final byPeriod = json['contributors'] as Map<String, dynamic>;
+    return (byPeriod[period.key] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .map(Contributor.fromJson)
+        .toList();
   }
 }

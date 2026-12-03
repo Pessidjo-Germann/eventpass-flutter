@@ -2,10 +2,12 @@ import 'dart:convert';
 
 import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
+import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:eventpass_poc/core/theme/reference_viewport.dart';
+import 'package:eventpass_poc/data/repositories/community_repository.dart';
 import 'package:eventpass_poc/data/repositories/event_repository.dart';
 import 'package:eventpass_poc/data/repositories/settings_repository.dart';
 import 'package:eventpass_poc/data/sources/mock_catalog_source.dart';
@@ -81,7 +83,11 @@ Future<void> setUpTestDependencies() async {
     ..registerSingleton<DateTime Function()>(() => testNow)
     ..registerLazySingleton(() => MockCatalogSource(bundle: rootBundle, clock: getIt()))
     ..registerLazySingleton<EventRepository>(() => MockEventRepository(getIt(), latency: Duration.zero))
-    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt(), searchDebounce: Duration.zero));
+    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt(), searchDebounce: Duration.zero))
+    ..registerLazySingleton<CommunityRepository>(
+      () => MockCommunityRepository(getIt(), latency: Duration.zero),
+    )
+    ..registerFactory(() => CommunityCubit(getIt()));
 }
 
 Future<void> scrollTo(WidgetTester tester, Finder finder, {Finder? scrollable, int maxSteps = 40}) async {

@@ -1,5 +1,7 @@
+import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
+import 'package:eventpass_poc/data/repositories/community_repository.dart';
 import 'package:eventpass_poc/data/repositories/event_repository.dart';
 import 'package:eventpass_poc/data/repositories/settings_repository.dart';
 import 'package:eventpass_poc/data/sources/mock_catalog_source.dart';
@@ -18,5 +20,7 @@ Future<void> configureDependencies() async {
     ..registerSingleton<DateTime Function()>(DateTime.now)
     ..registerLazySingleton(() => MockCatalogSource(bundle: rootBundle, clock: getIt()))
     ..registerLazySingleton<EventRepository>(() => MockEventRepository(getIt()))
-    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt()));
+    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt()))
+    ..registerLazySingleton<CommunityRepository>(() => MockCommunityRepository(getIt()))
+    ..registerFactory(() => CommunityCubit(getIt()));
 }
