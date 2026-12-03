@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:eventpass_poc/app/router/app_router.dart';
 import 'package:eventpass_poc/core/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/settings/settings_repository.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> loadAppFonts() async {
@@ -38,4 +40,27 @@ Widget wrapWithTheme(Widget child, SettingsCubit cubit) {
       ),
     ),
   );
+}
+
+Widget routedApp(SettingsCubit cubit) {
+  final router = AppRouter();
+  return BlocProvider.value(
+    value: cubit,
+    child: BlocBuilder<SettingsCubit, SettingsState>(
+      builder: (_, state) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: state.themeMode,
+        routerConfig: router.config(),
+      ),
+    ),
+  );
+}
+
+void usePhoneViewport(WidgetTester tester, {double height = 868}) {
+  tester.view
+    ..physicalSize = Size(390, height) * 3
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
 }

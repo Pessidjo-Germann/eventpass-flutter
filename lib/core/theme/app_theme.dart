@@ -59,6 +59,7 @@ abstract final class AppTheme {
         backgroundColor: c.surface,
         scrimColor: c.scrim,
         shape: const RoundedRectangleBorder(),
+        endShape: const RoundedRectangleBorder(),
       ),
       extensions: [c, text],
     );

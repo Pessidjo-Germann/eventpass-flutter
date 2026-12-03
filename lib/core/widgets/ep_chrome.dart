@@ -113,8 +113,12 @@ class EpAppHeader extends StatelessWidget implements PreferredSizeWidget {
                 )
               else
                 const SizedBox(width: EpSpacing.sm),
-              const EventPassLogo(),
-              const Spacer(),
+              const Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(fit: BoxFit.scaleDown, child: EventPassLogo()),
+                ),
+              ),
               IconButton(
                 tooltip: 'Cart',
                 onPressed: onCart,
