@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
+import 'package:eventpass_poc/blocs/cart/cart_cubit.dart';
 import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
@@ -50,10 +51,14 @@ Widget wrapWithTheme(Widget child, SettingsCubit cubit) {
   );
 }
 
-Widget routedApp(SettingsCubit cubit) {
-  final router = AppRouter();
-  return BlocProvider.value(
-    value: cubit,
+Widget routedApp(SettingsCubit cubit) => routedAppWith(cubit, AppRouter());
+
+Widget routedAppWith(SettingsCubit cubit, AppRouter router) {
+  return MultiBlocProvider(
+    providers: [
+      BlocProvider.value(value: cubit),
+      BlocProvider.value(value: getIt<CartCubit>()),
+    ],
     child: BlocBuilder<SettingsCubit, SettingsState>(
       builder: (_, state) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
@@ -87,7 +92,8 @@ Future<void> setUpTestDependencies() async {
     ..registerLazySingleton<CommunityRepository>(
       () => MockCommunityRepository(getIt(), latency: Duration.zero),
     )
-    ..registerFactory(() => CommunityCubit(getIt()));
+    ..registerFactory(() => CommunityCubit(getIt()))
+    ..registerLazySingleton(() => CartCubit(clock: getIt(), processingDelay: Duration.zero));
 }
 
 Future<void> scrollTo(WidgetTester tester, Finder finder, {Finder? scrollable, int maxSteps = 40}) async {
@@ -98,7 +104,7 @@ Future<void> scrollTo(WidgetTester tester, Finder finder, {Finder? scrollable, i
     await tester.pumpAndSettle();
   }
   expect(finder, findsWidgets);
-  await tester.ensureVisible(finder.first);
+  await Scrollable.ensureVisible(tester.element(finder.first), alignment: 0.5);
   await tester.pumpAndSettle();
 }
 

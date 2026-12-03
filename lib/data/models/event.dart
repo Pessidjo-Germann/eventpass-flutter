@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:eventpass_poc/data/models/ticket_tier.dart';
 
 class Event extends Equatable {
   const Event({
@@ -42,6 +43,20 @@ class Event extends Equatable {
   bool get showsTicketProgress => ticketsSold != null && capacity != null && capacity! > 0;
 
   double get soldRatio => showsTicketProgress ? ticketsSold! / capacity! : 0;
+
+  List<TicketTier> get tiers => [
+    TicketTier(id: '$id-general', name: 'General Admission', description: 'Standard entry', price: priceFrom),
+    TicketTier(
+      id: '$id-vip',
+      name: 'VIP',
+      description: 'Priority entry and reserved area',
+      price: (priceFrom * 2.5 / 500).round() * 500,
+    ),
+  ];
+
+  String get description =>
+      'Join $organizer for $title at $venue. Expect a great crowd, a curated line-up and an unforgettable night '
+      'in $town. Tickets are delivered instantly as QR codes.';
 
   bool isPastAt(DateTime now) => end.isBefore(now);
 

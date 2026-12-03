@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
+import 'package:eventpass_poc/blocs/cart/cart_cubit.dart';
 import 'package:eventpass_poc/core/widgets/ep_chrome.dart';
 import 'package:eventpass_poc/ui/widgets/drawer/ep_drawer.dart';
 import 'package:eventpass_poc/ui/widgets/drawer/menu_destination.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 @RoutePage()
 class MainShellPage extends StatefulWidget {
@@ -29,7 +31,8 @@ class _MainShellPageState extends State<MainShellPage> {
           key: _scaffoldKey,
           appBar: EpAppHeader(
             onBack: tabs.activeIndex == 0 ? null : () => tabs.setActiveIndex(0),
-            onCart: () => _showComingSoon(context, 'Cart'),
+            cartCount: context.select<CartCubit, int>((c) => c.state.itemCount),
+            onCart: () => unawaited(context.router.push(const CartRoute())),
             onMenu: () => _scaffoldKey.currentState?.openEndDrawer(),
           ),
           endDrawer: EpDrawer(onSelected: (d) => _onMenuSelected(context, tabs, d)),
@@ -52,11 +55,5 @@ class _MainShellPageState extends State<MainShellPage> {
       return;
     }
     unawaited(context.router.push(InfoRoute(slug: destination.slug)));
-  }
-
-  void _showComingSoon(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('$feature is coming in a later phase of this demo.')));
   }
 }

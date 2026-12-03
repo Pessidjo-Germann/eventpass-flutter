@@ -56,7 +56,10 @@ class _DiscoverViewState extends State<DiscoverView> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _openEvent(Event event) => _notify('Event details for "${event.title}" are coming soon.');
+  void _openEvent(Event event) {
+    final now = context.read<DiscoverBloc>().state.now;
+    unawaited(context.router.push(EventDetailRoute(event: event, isPast: event.isPastAt(now))));
+  }
 
   Future<void> _pickDate(DiscoverBloc bloc) async {
     final now = bloc.state.now;
@@ -171,7 +174,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                   label: 'View All Events',
                   trailingIcon: LucideIcons.arrowRight,
                   elevated: true,
-                  onPressed: () => _reset(bloc),
+                  onPressed: () => unawaited(context.router.push(const AllEventsRoute())),
                 ),
               ),
               if (state.promoters.isNotEmpty) ...[

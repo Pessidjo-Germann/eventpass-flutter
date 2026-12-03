@@ -19,6 +19,7 @@ class EventCard extends StatelessWidget {
     required this.onTap,
     this.past = false,
     this.onGetTickets,
+    this.cardWidth = width,
     super.key,
   });
 
@@ -31,13 +32,14 @@ class EventCard extends StatelessWidget {
   final bool past;
   final VoidCallback onTap;
   final VoidCallback? onGetTickets;
+  final double cardWidth;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final currency = context.select<SettingsCubit, Currency>((s) => s.state.currency);
     return SizedBox(
-      width: width,
+      width: cardWidth,
       child: EpSurfaceCard(
         padding: EdgeInsets.zero,
         onTap: onTap,

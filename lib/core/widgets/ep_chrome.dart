@@ -119,21 +119,25 @@ class EpAppHeader extends StatelessWidget implements PreferredSizeWidget {
                   child: FittedBox(fit: BoxFit.scaleDown, child: EventPassLogo()),
                 ),
               ),
-              IconButton(
-                tooltip: 'Cart',
-                onPressed: onCart,
-                icon: Badge(
-                  isLabelVisible: cartCount > 0,
-                  backgroundColor: c.primary,
-                  label: Text('$cartCount'),
-                  child: Icon(LucideIcons.shoppingCart, color: c.textSecondary),
+              if (onCart != null)
+                IconButton(
+                  tooltip: 'Cart',
+                  onPressed: onCart,
+                  icon: Badge(
+                    isLabelVisible: cartCount > 0,
+                    backgroundColor: c.primary,
+                    label: Text('$cartCount'),
+                    child: Icon(LucideIcons.shoppingCart, color: c.textSecondary),
+                  ),
                 ),
-              ),
-              IconButton(
-                tooltip: 'Menu',
-                onPressed: onMenu,
-                icon: Icon(LucideIcons.menu, color: c.textSecondary),
-              ),
+              if (onMenu != null)
+                IconButton(
+                  tooltip: 'Menu',
+                  onPressed: onMenu,
+                  icon: Icon(LucideIcons.menu, color: c.textSecondary),
+                )
+              else
+                const SizedBox(width: EpSpacing.sm),
             ],
           ),
         ),

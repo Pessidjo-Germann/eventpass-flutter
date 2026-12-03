@@ -48,69 +48,70 @@ class EventPoster extends StatelessWidget {
                   ),
                 ),
               ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 20 + topInset, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${event.organizer.toUpperCase()} PRESENTS',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.6,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const Spacer(),
-                  Text(
-                    event.title.toUpperCase(),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: titleSize,
-                      height: 1.02,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                      shadows: const [Shadow(color: Color(0x66000000), blurRadius: 12)],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          date,
-                          style: TextStyle(color: deep, fontSize: 12, fontWeight: FontWeight.w800),
-                        ),
+            if (titleSize > 0)
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, 20 + topInset, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${event.organizer.toUpperCase()} PRESENTS',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.6,
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          event.venue.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Spacer(),
+                    Text(
+                      event.title.toUpperCase(),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: titleSize,
+                        height: 1.02,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5,
+                        shadows: const [Shadow(color: Color(0x66000000), blurRadius: 12)],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
                             color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            date,
+                            style: TextStyle(color: deep, fontSize: 12, fontWeight: FontWeight.w800),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                ],
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            event.venue.toUpperCase(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
+                  ],
+                ),
               ),
-            ),
           ],
         ),
       ),

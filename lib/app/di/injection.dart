@@ -1,3 +1,4 @@
+import 'package:eventpass_poc/blocs/cart/cart_cubit.dart';
 import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
@@ -22,5 +23,6 @@ Future<void> configureDependencies() async {
     ..registerLazySingleton<EventRepository>(() => MockEventRepository(getIt()))
     ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt()))
     ..registerLazySingleton<CommunityRepository>(() => MockCommunityRepository(getIt()))
-    ..registerFactory(() => CommunityCubit(getIt()));
+    ..registerFactory(() => CommunityCubit(getIt()))
+    ..registerLazySingleton(() => CartCubit(clock: getIt()));
 }

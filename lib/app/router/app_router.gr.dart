@@ -11,6 +11,38 @@
 part of 'app_router.dart';
 
 /// generated route for
+/// [AllEventsPage]
+class AllEventsRoute extends PageRouteInfo<void> {
+  const AllEventsRoute({List<PageRouteInfo>? children})
+    : super(AllEventsRoute.name, initialChildren: children);
+
+  static const String name = 'AllEventsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AllEventsPage();
+    },
+  );
+}
+
+/// generated route for
+/// [CartPage]
+class CartRoute extends PageRouteInfo<void> {
+  const CartRoute({List<PageRouteInfo>? children})
+    : super(CartRoute.name, initialChildren: children);
+
+  static const String name = 'CartRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CartPage();
+    },
+  );
+}
+
+/// generated route for
 /// [CommunityPage]
 class CommunityRoute extends PageRouteInfo<void> {
   const CommunityRoute({List<PageRouteInfo>? children})
@@ -56,6 +88,64 @@ class DiscoverRoute extends PageRouteInfo<void> {
       return const DiscoverPage();
     },
   );
+}
+
+/// generated route for
+/// [EventDetailPage]
+class EventDetailRoute extends PageRouteInfo<EventDetailRouteArgs> {
+  EventDetailRoute({
+    required Event event,
+    bool isPast = false,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventDetailRoute.name,
+         args: EventDetailRouteArgs(event: event, isPast: isPast, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventDetailRouteArgs>();
+      return EventDetailPage(
+        event: args.event,
+        isPast: args.isPast,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class EventDetailRouteArgs {
+  const EventDetailRouteArgs({
+    required this.event,
+    this.isPast = false,
+    this.key,
+  });
+
+  final Event event;
+
+  final bool isPast;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventDetailRouteArgs{event: $event, isPast: $isPast, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventDetailRouteArgs) return false;
+    return event == other.event && isPast == other.isPast && key == other.key;
+  }
+
+  @override
+  int get hashCode => event.hashCode ^ isPast.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -118,6 +208,22 @@ class MainShellRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const MainShellPage();
+    },
+  );
+}
+
+/// generated route for
+/// [TicketsPage]
+class TicketsRoute extends PageRouteInfo<void> {
+  const TicketsRoute({List<PageRouteInfo>? children})
+    : super(TicketsRoute.name, initialChildren: children);
+
+  static const String name = 'TicketsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TicketsPage();
     },
   );
 }

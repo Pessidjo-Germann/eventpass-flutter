@@ -1,5 +1,6 @@
 import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
+import 'package:eventpass_poc/blocs/cart/cart_cubit.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:eventpass_poc/core/theme/reference_viewport.dart';
@@ -18,8 +19,11 @@ class _EventPassAppState extends State<EventPassApp> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<SettingsCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<SettingsCubit>()),
+        BlocProvider.value(value: getIt<CartCubit>()),
+      ],
       child: BlocSelector<SettingsCubit, SettingsState, ThemeMode>(
         selector: (s) => s.themeMode,
         builder: (context, mode) => MaterialApp.router(
