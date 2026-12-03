@@ -1,6 +1,6 @@
 import 'package:eventpass_poc/core/formatting/date_formatter.dart';
 import 'package:eventpass_poc/core/formatting/money_formatter.dart';
-import 'package:eventpass_poc/core/settings/settings_repository.dart';
+import 'package:eventpass_poc/data/models/currency.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const nbsp = '\u00A0';

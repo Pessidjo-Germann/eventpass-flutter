@@ -1,7 +1,7 @@
 @Tags(['golden'])
 library;
 
-import 'package:eventpass_poc/features/catalog/component_catalog_page.dart';
+import 'package:eventpass_poc/ui/pages/component_catalog_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

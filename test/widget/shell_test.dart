@@ -1,6 +1,6 @@
-import 'package:eventpass_poc/features/community/presentation/pages/community_page.dart';
-import 'package:eventpass_poc/features/discover/presentation/pages/discover_page.dart';
-import 'package:eventpass_poc/features/static_pages/presentation/info_page.dart';
+import 'package:eventpass_poc/ui/pages/community_page.dart';
+import 'package:eventpass_poc/ui/pages/discover_page.dart';
+import 'package:eventpass_poc/ui/pages/info_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

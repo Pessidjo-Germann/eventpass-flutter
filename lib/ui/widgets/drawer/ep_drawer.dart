@@ -1,10 +1,10 @@
-import 'package:eventpass_poc/core/settings/settings_cubit.dart';
-import 'package:eventpass_poc/core/settings/settings_repository.dart';
+import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:eventpass_poc/core/theme/app_tokens.dart';
 import 'package:eventpass_poc/core/widgets/ep_badge.dart';
 import 'package:eventpass_poc/core/widgets/ep_buttons.dart';
-import 'package:eventpass_poc/features/shell/presentation/menu_destination.dart';
+import 'package:eventpass_poc/data/models/currency.dart';
+import 'package:eventpass_poc/ui/widgets/drawer/menu_destination.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';

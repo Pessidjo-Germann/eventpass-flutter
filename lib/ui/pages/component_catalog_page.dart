@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/formatting/money_formatter.dart';
-import 'package:eventpass_poc/core/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_colors.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:eventpass_poc/core/theme/app_tokens.dart';

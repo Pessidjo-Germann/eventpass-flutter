@@ -1,6 +1,6 @@
 import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
-import 'package:eventpass_poc/core/settings/settings_cubit.dart';
+import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

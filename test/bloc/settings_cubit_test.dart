@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:eventpass_poc/core/settings/settings_cubit.dart';
-import 'package:eventpass_poc/core/settings/settings_repository.dart';
+import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
+import 'package:eventpass_poc/data/models/currency.dart';
+import 'package:eventpass_poc/data/repositories/settings_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

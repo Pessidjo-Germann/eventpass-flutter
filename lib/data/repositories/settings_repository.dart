@@ -1,16 +1,6 @@
+import 'package:eventpass_poc/data/models/currency.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-enum Currency {
-  jmd('JMD', r'J$'),
-  usd('USD', r'US$')
-  ;
-
-  const Currency(this.code, this.symbol);
-
-  final String code;
-  final String symbol;
-}
 
 class SettingsRepository {
   SettingsRepository(this._prefs);

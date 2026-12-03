@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:eventpass_poc/features/catalog/component_catalog_page.dart';
-import 'package:eventpass_poc/features/community/presentation/pages/community_page.dart';
-import 'package:eventpass_poc/features/discover/presentation/pages/discover_page.dart';
-import 'package:eventpass_poc/features/shell/presentation/main_shell_page.dart';
-import 'package:eventpass_poc/features/static_pages/presentation/info_page.dart';
+import 'package:eventpass_poc/ui/pages/community_page.dart';
+import 'package:eventpass_poc/ui/pages/component_catalog_page.dart';
+import 'package:eventpass_poc/ui/pages/discover_page.dart';
+import 'package:eventpass_poc/ui/pages/info_page.dart';
+import 'package:eventpass_poc/ui/pages/main_shell_page.dart';
 import 'package:flutter/material.dart';
 
 part 'app_router.gr.dart';

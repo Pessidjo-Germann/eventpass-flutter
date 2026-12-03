@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
 import 'package:eventpass_poc/core/widgets/ep_chrome.dart';
-import 'package:eventpass_poc/features/shell/presentation/ep_drawer.dart';
-import 'package:eventpass_poc/features/shell/presentation/menu_destination.dart';
+import 'package:eventpass_poc/ui/widgets/drawer/ep_drawer.dart';
+import 'package:eventpass_poc/ui/widgets/drawer/menu_destination.dart';
 import 'package:flutter/material.dart';
 
 @RoutePage()
