@@ -1,5 +1,9 @@
+import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
+import 'package:eventpass_poc/data/repositories/event_repository.dart';
 import 'package:eventpass_poc/data/repositories/settings_repository.dart';
+import 'package:eventpass_poc/data/sources/mock_catalog_source.dart';
+import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,5 +14,9 @@ Future<void> configureDependencies() async {
   getIt
     ..registerSingleton<SharedPreferences>(prefs)
     ..registerLazySingleton(() => SettingsRepository(getIt()))
-    ..registerFactory(() => SettingsCubit(getIt()));
+    ..registerFactory(() => SettingsCubit(getIt()))
+    ..registerSingleton<DateTime Function()>(DateTime.now)
+    ..registerLazySingleton(() => MockCatalogSource(bundle: rootBundle, clock: getIt()))
+    ..registerLazySingleton<EventRepository>(() => MockEventRepository(getIt()))
+    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt()));
 }

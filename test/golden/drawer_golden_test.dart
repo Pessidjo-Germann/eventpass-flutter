@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/test_app.dart';
 
 void main() {
+  setUp(setUpTestDependencies);
   setUpAll(loadAppFonts);
 
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {

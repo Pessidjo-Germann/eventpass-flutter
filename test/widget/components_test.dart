@@ -18,7 +18,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Upcoming Events'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Get Tickets'), 300, scrollable: find.byType(Scrollable).first);
+    await scrollTo(tester, find.text('Get Tickets'));
     expect(find.text('Founding Promoter'), findsOneWidget);
   });
 

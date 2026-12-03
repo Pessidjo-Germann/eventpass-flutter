@@ -28,12 +28,12 @@ abstract final class EpRadius {
 }
 
 abstract final class EpSizes {
-  static const double headerHeight = 60;
-  static const double bottomNavHeight = 64;
+  static const double headerHeight = 64;
+  static const double bottomNavHeight = 72;
   static const double buttonHeight = 44;
   static const double chipHeight = 40;
   static const double badgeHeight = 26;
-  static const double searchHeight = 52;
+  static const double searchHeight = 48;
   static const double fieldHeight = 48;
   static const double iconSm = 14;
   static const double iconMd = 20;

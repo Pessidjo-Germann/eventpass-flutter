@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/test_app.dart';
 
 void main() {
+  setUp(setUpTestDependencies);
   testWidgets('starts on Discover without back button', (tester) async {
     usePhoneViewport(tester);
     await tester.pumpWidget(routedApp(await buildSettingsCubit()));

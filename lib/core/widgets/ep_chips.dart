@@ -37,7 +37,7 @@ class EpChip extends StatelessWidget {
               child: Text(
                 label,
                 style: context.text.label.copyWith(
-                  fontSize: compact ? 13 : 15,
+                  fontSize: 14,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   color: selected ? c.onPrimary : c.textPrimary,
                 ),

@@ -37,7 +37,7 @@ class EpDrawer extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(EpSpacing.xl, EpSpacing.lg, EpSpacing.lg, EpSpacing.lg),
                 child: Row(
                   children: [
-                    Expanded(child: Text('Menu', style: context.text.headline.copyWith(fontSize: 19))),
+                    Expanded(child: Text('Menu', style: context.text.headline.copyWith(fontSize: 18))),
                     EpCircleIconButton(
                       icon: LucideIcons.x,
                       semanticLabel: 'Close menu',
@@ -179,7 +179,7 @@ class _DrawerItem extends StatelessWidget {
               const SizedBox(width: EpSpacing.md),
               Text(
                 destination.label,
-                style: context.text.title.copyWith(fontWeight: FontWeight.w500, color: color),
+                style: context.text.label.copyWith(fontWeight: FontWeight.w500, color: color),
               ),
             ],
           ),
@@ -217,7 +217,7 @@ class _SettingTile extends StatelessWidget {
               Icon(icon, size: 18, color: c.textSecondary),
               const SizedBox(width: EpSpacing.md),
               Expanded(
-                child: Text(label, style: context.text.title.copyWith(fontWeight: FontWeight.w500)),
+                child: Text(label, style: context.text.label.copyWith(fontWeight: FontWeight.w500)),
               ),
               EpValuePill(label: value),
             ],

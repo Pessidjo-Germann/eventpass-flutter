@@ -34,10 +34,19 @@ class EpSectionHeader extends StatelessWidget {
         Expanded(
           child: Row(
             children: [
-              Text(title, style: context.text.sectionTitle, maxLines: 1),
+              Flexible(
+                flex: 3,
+                child: Text(
+                  title,
+                  style: context.text.sectionTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               if (subtitle != null) ...[
                 const SizedBox(width: EpSpacing.sm),
                 Flexible(
+                  flex: 2,
                   child: Text(
                     subtitle!,
                     style: context.text.caption,
@@ -58,7 +67,7 @@ class EpSectionHeader extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: EpSpacing.sm),
               child: Text(
                 actionLabel!,
-                style: context.text.label.copyWith(color: c.primary, fontSize: 15),
+                style: context.text.label.copyWith(color: c.primary),
               ),
             ),
           ),

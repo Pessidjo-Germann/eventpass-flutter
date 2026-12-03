@@ -26,14 +26,14 @@ class EpTextStyles extends ThemeExtension<EpTextStyles> {
     );
     return EpTextStyles(
       display: s(34, FontWeight.w800, 1.15, primary).copyWith(letterSpacing: -0.5),
-      headline: s(22, FontWeight.w700, 1.25, primary),
+      headline: s(20, FontWeight.w700, 1.25, primary),
       sectionTitle: s(20, FontWeight.w700, 1.3, primary),
       cardTitle: s(18, FontWeight.w700, 1.3, primary),
       title: s(16, FontWeight.w600, 1.35, primary),
-      bodyLarge: s(17, FontWeight.w400, 1.5, secondary),
-      body: s(15, FontWeight.w400, 1.45, secondary),
+      bodyLarge: s(18, FontWeight.w400, 1.5, secondary),
+      body: s(14, FontWeight.w400, 1.45, secondary),
       label: s(14, FontWeight.w600, 1.2, primary),
-      caption: s(13, FontWeight.w500, 1.2, secondary),
+      caption: s(12, FontWeight.w500, 1.2, secondary),
       micro: s(12, FontWeight.w400, 1.2, secondary),
     );
   }

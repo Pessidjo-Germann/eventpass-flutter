@@ -1,9 +1,14 @@
 import 'dart:convert';
 
+import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
+import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
+import 'package:eventpass_poc/core/theme/reference_viewport.dart';
+import 'package:eventpass_poc/data/repositories/event_repository.dart';
 import 'package:eventpass_poc/data/repositories/settings_repository.dart';
+import 'package:eventpass_poc/data/sources/mock_catalog_source.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,6 +41,7 @@ Widget wrapWithTheme(Widget child, SettingsCubit cubit) {
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: state.themeMode,
+        builder: (_, c) => ReferenceViewport(child: c!),
         home: child,
       ),
     ),
@@ -53,6 +59,7 @@ Widget routedApp(SettingsCubit cubit) {
         darkTheme: AppTheme.dark,
         themeMode: state.themeMode,
         routerConfig: router.config(),
+        builder: (_, c) => ReferenceViewport(child: c!),
       ),
     ),
   );
@@ -63,4 +70,33 @@ void usePhoneViewport(WidgetTester tester, {double height = 868}) {
     ..physicalSize = Size(390, height) * 3
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
+}
+
+final DateTime testNow = DateTime(2026, 12, 3, 10);
+
+Future<void> setUpTestDependencies() async {
+  rootBundle.clear();
+  await getIt.reset();
+  getIt
+    ..registerSingleton<DateTime Function()>(() => testNow)
+    ..registerLazySingleton(() => MockCatalogSource(bundle: rootBundle, clock: getIt()))
+    ..registerLazySingleton<EventRepository>(() => MockEventRepository(getIt(), latency: Duration.zero))
+    ..registerFactory(() => DiscoverBloc(repository: getIt(), clock: getIt(), searchDebounce: Duration.zero));
+}
+
+Future<void> scrollTo(WidgetTester tester, Finder finder, {Finder? scrollable, int maxSteps = 40}) async {
+  final view = scrollable ?? find.byType(Scrollable).first;
+  for (var i = 0; i < maxSteps && finder.evaluate().isEmpty; i++) {
+    final rect = tester.getRect(view);
+    await tester.dragFrom(Offset(rect.left + 4, rect.center.dy), const Offset(0, -250));
+    await tester.pumpAndSettle();
+  }
+  expect(finder, findsWidgets);
+  await tester.ensureVisible(finder.first);
+  await tester.pumpAndSettle();
+}
+
+Future<void> scrollToTop(WidgetTester tester, {Finder? scrollable}) async {
+  tester.state<ScrollableState>(scrollable ?? find.byType(Scrollable).first).position.jumpTo(0);
+  await tester.pumpAndSettle();
 }

@@ -33,7 +33,7 @@ class EpPrimaryButton extends StatelessWidget {
         ],
         Text(
           label,
-          style: context.text.label.copyWith(color: c.onPrimary, fontSize: 15, fontWeight: FontWeight.w700),
+          style: context.text.label.copyWith(color: c.onPrimary, fontSize: 14, fontWeight: FontWeight.w700),
         ),
         if (trailingIcon != null) ...[
           const SizedBox(width: EpSpacing.sm),
