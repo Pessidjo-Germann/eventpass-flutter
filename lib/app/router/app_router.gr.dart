@@ -27,6 +27,55 @@ class AllEventsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AuthPage]
+class AuthRoute extends PageRouteInfo<AuthRouteArgs> {
+  AuthRoute({
+    AuthMode mode = AuthMode.signIn,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AuthRoute.name,
+         args: AuthRouteArgs(mode: mode, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'AuthRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AuthRouteArgs>(
+        orElse: () => const AuthRouteArgs(),
+      );
+      return AuthPage(mode: args.mode, key: args.key);
+    },
+  );
+}
+
+class AuthRouteArgs {
+  const AuthRouteArgs({this.mode = AuthMode.signIn, this.key});
+
+  final AuthMode mode;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AuthRouteArgs{mode: $mode, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AuthRouteArgs) return false;
+    return mode == other.mode && key == other.key;
+  }
+
+  @override
+  int get hashCode => mode.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [CartPage]
 class CartRoute extends PageRouteInfo<void> {
   const CartRoute({List<PageRouteInfo>? children})
@@ -149,6 +198,53 @@ class EventDetailRouteArgs {
 }
 
 /// generated route for
+/// [GalleryPage]
+class GalleryRoute extends PageRouteInfo<GalleryRouteArgs> {
+  GalleryRoute({
+    required Gallery gallery,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         GalleryRoute.name,
+         args: GalleryRouteArgs(gallery: gallery, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'GalleryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<GalleryRouteArgs>();
+      return GalleryPage(gallery: args.gallery, key: args.key);
+    },
+  );
+}
+
+class GalleryRouteArgs {
+  const GalleryRouteArgs({required this.gallery, this.key});
+
+  final Gallery gallery;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'GalleryRouteArgs{gallery: $gallery, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! GalleryRouteArgs) return false;
+    return gallery == other.gallery && key == other.key;
+  }
+
+  @override
+  int get hashCode => gallery.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [InfoPage]
 class InfoRoute extends PageRouteInfo<InfoRouteArgs> {
   InfoRoute({required String slug, Key? key, List<PageRouteInfo>? children})
@@ -213,6 +309,69 @@ class MainShellRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PromoterPage]
+class PromoterRoute extends PageRouteInfo<PromoterRouteArgs> {
+  PromoterRoute({
+    required Promoter promoter,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PromoterRoute.name,
+         args: PromoterRouteArgs(promoter: promoter, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PromoterRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PromoterRouteArgs>();
+      return PromoterPage(promoter: args.promoter, key: args.key);
+    },
+  );
+}
+
+class PromoterRouteArgs {
+  const PromoterRouteArgs({required this.promoter, this.key});
+
+  final Promoter promoter;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PromoterRouteArgs{promoter: $promoter, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PromoterRouteArgs) return false;
+    return promoter == other.promoter && key == other.key;
+  }
+
+  @override
+  int get hashCode => promoter.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [PromotersPage]
+class PromotersRoute extends PageRouteInfo<void> {
+  const PromotersRoute({List<PageRouteInfo>? children})
+    : super(PromotersRoute.name, initialChildren: children);
+
+  static const String name = 'PromotersRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const PromotersPage();
+    },
+  );
+}
+
+/// generated route for
 /// [TicketsPage]
 class TicketsRoute extends PageRouteInfo<void> {
   const TicketsRoute({List<PageRouteInfo>? children})
@@ -224,6 +383,22 @@ class TicketsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const TicketsPage();
+    },
+  );
+}
+
+/// generated route for
+/// [VenuesPage]
+class VenuesRoute extends PageRouteInfo<void> {
+  const VenuesRoute({List<PageRouteInfo>? children})
+    : super(VenuesRoute.name, initialChildren: children);
+
+  static const String name = 'VenuesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const VenuesPage();
     },
   );
 }

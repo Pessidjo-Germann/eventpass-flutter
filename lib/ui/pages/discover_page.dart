@@ -15,7 +15,6 @@ import 'package:eventpass_poc/ui/widgets/discover/event_card.dart';
 import 'package:eventpass_poc/ui/widgets/discover/hero_carousel.dart';
 import 'package:eventpass_poc/ui/widgets/discover/horizontal_carousel.dart';
 import 'package:eventpass_poc/ui/widgets/discover/promoter_card.dart';
-import 'package:eventpass_poc/ui/widgets/drawer/menu_destination.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -185,8 +184,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                     icon: LucideIcons.mic,
                     subtitle: 'Verified event organizers',
                     actionLabel: 'View all',
-                    onAction: () =>
-                        unawaited(context.router.push(InfoRoute(slug: MenuDestination.promoters.slug))),
+                    onAction: () => unawaited(context.router.push(const PromotersRoute())),
                   ),
                 ),
                 const SizedBox(height: EpSpacing.lg),
@@ -195,7 +193,7 @@ class _DiscoverViewState extends State<DiscoverView> {
                   itemCount: state.promoters.length,
                   itemBuilder: (_, i) => PromoterCard(
                     promoter: state.promoters[i],
-                    onTap: () => _notify('Promoter profiles are coming soon.'),
+                    onTap: () => unawaited(context.router.push(PromoterRoute(promoter: state.promoters[i]))),
                   ),
                 ),
               ],

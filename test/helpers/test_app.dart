@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:eventpass_poc/app/di/injection.dart';
 import 'package:eventpass_poc/app/router/app_router.dart';
 import 'package:eventpass_poc/blocs/cart/cart_cubit.dart';
+import 'package:eventpass_poc/blocs/catalog/catalog_cubit.dart';
 import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/blocs/discover/discover_bloc.dart';
 import 'package:eventpass_poc/blocs/settings/settings_cubit.dart';
@@ -93,6 +94,7 @@ Future<void> setUpTestDependencies() async {
       () => MockCommunityRepository(getIt(), latency: Duration.zero),
     )
     ..registerFactory(() => CommunityCubit(getIt()))
+    ..registerFactory(() => CatalogCubit(getIt(), clock: getIt()))
     ..registerLazySingleton(() => CartCubit(clock: getIt(), processingDelay: Duration.zero));
 }
 

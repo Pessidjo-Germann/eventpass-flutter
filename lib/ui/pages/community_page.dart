@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:eventpass_poc/app/di/injection.dart';
+import 'package:eventpass_poc/app/router/app_router.dart';
 import 'package:eventpass_poc/blocs/community/community_cubit.dart';
 import 'package:eventpass_poc/core/theme/app_theme.dart';
 import 'package:eventpass_poc/core/theme/app_tokens.dart';
@@ -66,9 +67,7 @@ class CommunityView extends StatelessWidget {
                   itemCount: state.galleries.length,
                   itemBuilder: (_, i) => GalleryTile(
                     gallery: state.galleries[i],
-                    onTap: () => ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(const SnackBar(content: Text('Galleries are coming soon.'))),
+                    onTap: () => unawaited(context.router.push(GalleryRoute(gallery: state.galleries[i]))),
                   ),
                 ),
               const SizedBox(height: EpSpacing.section),
